@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Landing Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation Bar */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:transparent;
+    transition:0.4s ease;
+    z-index:1000;
+}
+
+nav.scrolled{
+    background:#111;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo{
+    color:#fff;
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00c6ff;
+}
+
+/* Landing Section */
+section{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+#home{
+    background:linear-gradient(135deg,#4e73df,#1cc88a);
+    color:#fff;
+}
+
+#about{
+    background:#f8f9fc;
+}
+
+#services{
+    background:#e2e6ea;
+}
+
+#contact{
+    background:#d1d3e2;
+}
+
+h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+p{
+    max-width:600px;
+    margin:auto;
+    font-size:18px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    nav{
+        padding:15px 20px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        background:#111;
+        position:absolute;
+        top:60px;
+        right:-100%;
+        width:200px;
+        transition:0.4s;
+        padding:20px;
+    }
+
+    nav ul.active{
+        right:0;
+    }
+
+    nav ul li{
+        margin:15px 0;
+    }
+
+    .menu-toggle{
+        display:block;
+        cursor:pointer;
+        color:#fff;
+        font-size:24px;
+    }
+}
+
+.menu-toggle{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+    <div class="logo">MyLanding</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home">
+    <div>
+        <h1>Welcome to Our Landing Page</h1>
+        <p>Responsive design with interactive navigation menu that changes style when scrolled and hovered.</p>
+    </div>
+</section>
+
+<section id="about">
+    <div>
+        <h1>About Us</h1>
+        <p>This section describes the company. Scroll to see the navigation bar background change.</p>
+    </div>
+</section>
+
+<section id="services">
+    <div>
+        <h1>Our Services</h1>
+        <p>We provide modern web development solutions with responsive and interactive design.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <div>
+        <h1>Contact Us</h1>
+        <p>Get in touch for more information about our services and solutions.</p>
+    </div>
+</section>
+
+<script>
+// Change navbar style on scroll
+window.addEventListener("scroll", function(){
+    let navbar = document.getElementById("navbar");
+    if(window.scrollY > 50){
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+
+// Mobile menu toggle
+document.getElementById("menu-toggle").addEventListener("click", function(){
+    document.getElementById("nav-links").classList.toggle("active");
+});
+</script>
+
+</body>
+</html>
